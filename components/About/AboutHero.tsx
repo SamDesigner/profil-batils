@@ -8,7 +8,7 @@ export default function AboutHero() {
   const { t } = useLanguage();
   
   return (
-    <section className="relative h-[70vh] md:h-[90vh] py-5 w-full flex items-center overflow-hidden bg-black">
+    <section className="relative min-h-[60vh] py-16 md:py-24 w-full flex items-center overflow-hidden bg-black">
       {/* 1. Background Image with Industrial Overlay */}
       <div className="absolute inset-0 z-0">
         <Image

@@ -1,0 +1,5 @@
+export const divisions = [
+  { href: '/products', number: '01', title: { en: 'Construction Materials', fr: 'Matériaux de construction' }, description: { en: 'Plasters, standard and moisture-resistant BA13 boards, and metal profiles for interior building systems.', fr: 'Plâtres, plaques BA13 standard et hydrofuges, et profilés métalliques pour vos aménagements intérieurs.' } },
+  { href: '/construction-solutions', number: '02', title: { en: 'Construction Solutions', fr: 'Solutions de construction' }, description: { en: 'Residential and industrial construction. Start with your plans, your site and the way your building needs to work.', fr: 'Construction résidentielle et industrielle. Vos plans, votre terrain et les usages de votre bâtiment sont le point de départ.' } },
+  { href: '/bati-irrig', number: '03', title: { en: 'BATI IRRIG', fr: 'BATI IRRIG' }, description: { en: 'Irrigation solutions shaped around your land, water source and watering needs.', fr: 'Des solutions d’irrigation adaptées à votre terrain, votre ressource en eau et vos besoins d’arrosage.' } },
+];

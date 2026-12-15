@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ChevronDown , Link as Linker } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import Link from 'next/link'
 export default function FeaturedProjects() {

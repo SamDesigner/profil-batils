@@ -18,13 +18,23 @@ interface ResourceType {
 
 const DOWNLOADABLE_RESOURCES: ResourceType[] = [
   {
+    id: 'irrig-en', lang: 'en', title: 'BATI IRRIG — Products & Services', category: 'Catalogues',
+    description: 'Irrigation products and equipment, technical studies, consultancy and agricultural project support from the BATI IRRIG division.',
+    date: 'Documentation', fileSize: '76 KB', fileType: 'PDF', fileUrl: '/documents/bati-irrig-catalogue-en.pdf',
+  },
+  {
+    id: 'irrig-fr', lang: 'fr', title: 'BATI IRRIG — Produits & Services', category: 'Catalogues',
+    description: 'Produits et équipements d’irrigation, études techniques, conseil et accompagnement de projets agricoles par le pôle BATI IRRIG.',
+    date: 'Documentation', fileSize: '75 KB', fileType: 'PDF', fileUrl: '/documents/bati-irrig-catalogue-fr.pdf',
+  },
+  {
     id: "res-1",
     lang: "en",
     title: "CW 46.5mm Drywall Stud Profile Specifications",
     category: "Technical Data",
     description: "Complete dimension sheets, material gauge metrics, and structural load-bearing parameters for the 46.5mm hot-dip galvanized steel drywall stud system.",
-    date: "Updated May 2026",
-    fileSize: "936 KB",
+    date: "Documentation",
+    fileSize: "937 KB",
     fileType: "IMAGE FILE",
     fileUrl: "/documents/baten/EN-7.png"
   },
@@ -34,8 +44,8 @@ const DOWNLOADABLE_RESOURCES: ResourceType[] = [
     title: "Profilé Montant Drywall CW 46,5mm",
     category: "Technical Data",
     description: "Fiche technique complète, caractéristiques d'épaisseur du métal et paramètres de charge structurelle pour le système d'ossature de cloison en acier galvanisé de 46,5mm.",
-    date: "Mis à jour Mai 2026",
-    fileSize: "936 KB",
+    date: "Documentation",
+    fileSize: "948 KB",
     fileType: "IMAGE FILE",
     fileUrl: "/documents/batfr/FR-7.png"
   },
@@ -45,8 +55,8 @@ const DOWNLOADABLE_RESOURCES: ResourceType[] = [
     title: "What is a Drywall Profile?",
     category: "Guides",
     description: "An introductory guide explaining the fundamentals of lightweight steel profiles, framing terminology, and structural components used in modern drywall partition and ceiling installations.",
-    date: "Updated May 2026",
-    fileSize: "1.84 MB",
+    date: "Documentation",
+    fileSize: "1886 KB",
     fileType: "IMAGE FILE",
     fileUrl: "/documents/baten/EN-5.png"
   },
@@ -56,8 +66,8 @@ const DOWNLOADABLE_RESOURCES: ResourceType[] = [
     title: "Qu'est-ce qu'un Profilé Drywall ?",
     category: "Guides",
     description: "Un guide d'introduction expliquant les principes fondamentaux des profilés en acier léger, la terminologie de l'ossature et les composants structurels utilisés dans les installations modernes de cloisons et plafonds.",
-    date: "Mis à jour Mai 2026",
-    fileSize: "1.84 MO",
+    date: "Documentation",
+    fileSize: "1930 KB",
     fileType: "IMAGE FILE",
     fileUrl: "/documents/batfr/FR-5.png"
   },
@@ -67,8 +77,8 @@ const DOWNLOADABLE_RESOURCES: ResourceType[] = [
     title: "About Bati Profils",
     category: "Guides",
     description: "A comprehensive corporate profile detailing our manufacturing capabilities, raw material standards, and structural roll-forming solutions across the Central African industrial sector.",
-    date: "Updated May 2026",
-    fileSize: "838 KB",
+    date: "Documentation",
+    fileSize: "839 KB",
     fileType: "IMAGE FILE",
     fileUrl: "/documents/baten/EN-4.png"
   },
@@ -78,8 +88,8 @@ const DOWNLOADABLE_RESOURCES: ResourceType[] = [
     title: "À Propos de Bati Profils",
     category: "Guides",
     description: "Un profil d'entreprise complet détaillant nos capacités de production, nos normes de matières premières et nos solutions de profilage d'acier au sein du secteur industriel d'Afrique Centrale.",
-    date: "Mis à jour Mai 2026",
-    fileSize: "838 KB",
+    date: "Documentation",
+    fileSize: "718 KB",
     fileType: "IMAGE FILE",
     fileUrl: "/documents/batfr/FR-4.png"
   },
@@ -89,10 +99,10 @@ const DOWNLOADABLE_RESOURCES: ResourceType[] = [
     title: "L 25mm Drywall Angle Profile",
     category: "Technical Data",
     description: "Engineering metrics and structural alignment parameters for the 25mm L-angle profile, primarily utilized for perimeter ceiling tracks and wall intersections.",
-    date: "Updated May 2026",
-    fileSize: "1.81 MB",
+    date: "Documentation",
+    fileSize: "1218 KB",
     fileType: "IMAGE FILE",
-    fileUrl: "/documents/baten/EN-8.png"
+    fileUrl: "/documents/baten/Batı Profils Katalog EN-8.png"
   },
   {
     id: "res-4.1",
@@ -100,8 +110,8 @@ const DOWNLOADABLE_RESOURCES: ResourceType[] = [
     title: "Cornière en L 25mm pour Drywall",
     category: "Technical Data",
     description: "Caractéristiques d'ingénierie et paramètres d'alignement pour la cornière en L de 25mm, principalement utilisée pour les lisses de plafond périmétriques et les intersections de murs.",
-    date: "Mis à jour Mai 2026",
-    fileSize: "1.81 MO",
+    date: "Documentation",
+    fileSize: "1235 KB",
     fileType: "IMAGE FILE",
     fileUrl: "/documents/batfr/FR-8.png"
   },
@@ -111,10 +121,10 @@ const DOWNLOADABLE_RESOURCES: ResourceType[] = [
     title: "F 47mm Drywall Profile",
     category: "Technical Data",
     description: "Load capacity matrices and structural dimensions for the 47mm F-channel profile, engineered for high-stability suspended ceiling frameworks and screw-fix applications.",
-    date: "Updated May 2026",
-    fileSize: "818 KB",
+    date: "Documentation",
+    fileSize: "819 KB",
     fileType: "IMAGE FILE",
-    fileUrl: "/documents/baten/EN-9.png"
+    fileUrl: "/documents/baten/Batı Profils Katalog EN-9.png"
   },
   {
     id: "res-5.1",
@@ -122,10 +132,10 @@ const DOWNLOADABLE_RESOURCES: ResourceType[] = [
     title: "Fourrure F 47mm pour Plafond Drywall",
     category: "Technical Data",
     description: "Matrices de capacité de charge et dimensions structurelles pour la fourrure en F de 47mm, conçue pour les structures de plafonds suspendus à haute stabilité et les applications vissées.",
-    date: "Mis à jour Mai 2026",
-    fileSize: "818 KB",
+    date: "Documentation",
+    fileSize: "838 KB",
     fileType: "IMAGE FILE",
-    fileUrl: "/documents/batfr/EN-9.png"
+    fileUrl: "/documents/batfr/FR-9.png"
   },
   {
     id: "res-6",
@@ -133,10 +143,10 @@ const DOWNLOADABLE_RESOURCES: ResourceType[] = [
     title: "UW 48mm Partition Wall Track",
     category: "Technical Data",
     description: "Floor and ceiling runner track specification sheet for the 48mm system, designed as the secure structural base to anchor CW studs in commercial partition framing.",
-    date: "Updated May 2026",
-    fileSize: "949 KB",
+    date: "Documentation",
+    fileSize: "950 KB",
     fileType: "IMAGE FILE",
-    fileUrl: "/documents/baten/EN-6.png"
+    fileUrl: "/documents/baten/Batı Profils Katalog EN-6.png"
   },
   {
     id: "res-6.1",
@@ -144,32 +154,32 @@ const DOWNLOADABLE_RESOURCES: ResourceType[] = [
     title: "Profilé Rail UW 48mm pour Cloison",
     category: "Technical Data",
     description: "Fiche technique des rails horizontaux de sol et de plafond pour le système de 48mm, servant de base structurelle pour l'ancrage des montants CW dans les cloisons sèches.",
-    date: "Mis à jour Mai 2026",
-    fileSize: "949 KB ",
+    date: "Documentation",
+    fileSize: "944 KB",
     fileType: "IMAGE FILE",
-    fileUrl: "/documents/batfr/EN-6.png"
+    fileUrl: "/documents/batfr/FR-6.png"
   },
   {
     id: "res-7",
     lang: "en",
     title: "Bati Profils Corporate Profile & Product Catalogue",
     category: "Catalogues",
-    description: "The complete commercial and technical catalogue detailing our full product line, structural profile dimensions, raw material certifications, and custom manufacturing solutions.",
-    date: "Updated May 2026",
-    fileSize: "982 KB",
+    description: "Product overview: plasters, standard and moisture-resistant BA13, metal profiles, and our three business divisions.",
+    date: "Documentation",
+    fileSize: "4149 KB",
     fileType: "PDF",
-    fileUrl: "/documents/baten/Bati_Profils_Corporate_Catalogue_EN.pdf"
+    fileUrl: "/documents/bati-profil-catalogue-en.pdf"
   },
   {
     id: "res-7.1",
     lang: "fr",
     title: "Profil d'Entreprise et Catalogue de Produits Bati Profils",
     category: "Catalogues",
-    description: "Le catalogue commercial et technique complet détaillant notre gamme de produits, les dimensions des profilés, nos certifications de matières premières et nos solutions de fabrication sur mesure.",
-    date: "Mis à jour Mai 2026",
-    fileSize: "982 KB",
+    description: "Présentation des plâtres, BA13 standard et hydrofuge, profilés métalliques et de nos trois pôles d’activité.",
+    date: "Documentation",
+    fileSize: "4152 KB",
     fileType: "PDF",
-    fileUrl: "/documents/baten/Bati_Profils_Catalogue_Corporate_FR.pdf"
+    fileUrl: "/documents/bati-profil-catalogue-fr.pdf"
   },
 ];
 

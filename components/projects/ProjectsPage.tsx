@@ -78,7 +78,7 @@ const PROJECTS_DATA: ProjectType[] = [
 ];
 
 export default function ProjectsPage() {
-  const { t, language } = useLanguage(); // Extracting active localization metrics
+  const { language } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<string>("All");
   const [selectedProject, setSelectedProject] = useState<ProjectType | null>(null);
 

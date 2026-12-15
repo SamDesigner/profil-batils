@@ -3,14 +3,13 @@
 import React from "react";
 import Image from "next/image";
 import { Download } from "lucide-react";
+import { catalogueFiles } from '@/lib/catalogue';
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function WhyChooseProducts() {
   const { t, language } = useLanguage();
   const isFrench = language === "fr";
-  const fileUrl = isFrench
-    ? "/documents/baten/FN_catalogue.pdf"
-    : "/documents/baten/EN_catalogue.pdf";
+  const fileUrl = catalogueFiles[language];
 
   const fileName = isFrench
     ? "Catalogue_Entreprise_Bati_Profils.pdf"

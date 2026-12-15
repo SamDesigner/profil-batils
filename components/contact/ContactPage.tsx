@@ -4,11 +4,11 @@ import { Phone, Mail, MapPin, Send, MessageSquare, Loader2, Clock } from "lucide
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function ContactPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
-    projectType: "Partition",
+    projectType: "Construction Materials",
     message: "",
   });
 
@@ -49,7 +49,7 @@ export default function ContactPage() {
     const textMessage = `*NEW INQUIRY FROM BATI PROFILS WEBSITE*\n\n` +
       `*Name:* ${formData.fullName.trim()}\n` +
       `*Email:* ${formData.email.trim()}\n` +
-      `*System Type:* ${formData.projectType}\n\n` +
+      `*Division:* ${formData.projectType}\n\n` +
       `*Message:* \n${formData.message.trim()}`;
 
     const encodedMessage = encodeURIComponent(textMessage);
@@ -61,7 +61,7 @@ export default function ContactPage() {
       setFormData({
         fullName: "",
         email: "",
-        projectType: "Partition",
+        projectType: "Construction Materials",
         message: "",
       });
 
@@ -219,10 +219,10 @@ export default function ContactPage() {
                   onChange={handleChange}
                   className="w-full bg-gray-50 border-2 border-gray-200 px-4 py-3 text-sm font-bold uppercase tracking-wider focus:outline-none focus:border-black focus:bg-white transition-all rounded-none disabled:opacity-50"
                 >
-                  <option value="Partition">Partition Systems (UW / CW Track)</option>
-                  <option value="Ceiling">Ceiling Frameworks (F-Channel / L-Angle)</option>
-                  <option value="Cladding">Cladding Solutions</option>
-                  <option value="Custom Order">Custom Hot-Dip Galvanized Profiles</option>
+                  <option value="Construction Materials">{language === 'fr' ? 'Matériaux de construction' : 'Construction Materials'}</option>
+                  <option value="Residential Construction">{language === 'fr' ? 'Construction résidentielle' : 'Residential construction'}</option>
+                  <option value="Industrial Construction">{language === 'fr' ? 'Construction industrielle' : 'Industrial construction'}</option>
+                  <option value="BATI IRRIG">{language === 'fr' ? 'BATI IRRIG — Irrigation' : 'BATI IRRIG — Irrigation'}</option>
                 </select>
               </div>
 

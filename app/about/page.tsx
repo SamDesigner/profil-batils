@@ -6,11 +6,13 @@ import AboutStats from '@/components/About/AboutStats'
 import AboutProcess from '@/components/About/AboutProcess'
 import AboutLeadership from '@/components/About/AboutLeadership'
 import FloatingWhatsApp from "@/components/FloatingWhatsapp"
+import Divisions from '@/components/Divisions'
 const Page = () => {
   return (
     <div>
         <Nav />
         <AboutHero />
+        <Divisions />
         <AboutMission />
         <AboutStats />
         <AboutProcess />

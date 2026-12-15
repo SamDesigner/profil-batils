@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useSyncExternalStore, useEffect } from 'react';
 
 export type Language = 'en' | 'fr';
 
@@ -38,7 +38,7 @@ const translations: Record<Language, Record<string, string>> = {
     'about.profile': 'Profile',
     'about.gallery': 'Factory Gallery',
     'about.certifications': 'Our Certification',
-    'about.description': 'Bati Profils is a modern manufacturing company specializing in drywall profile systems. With advanced production technology and a skilled team, we deliver high-quality, durable, and cost-effective solutions tailored to the construction industry. Based in Douala, we are committed to serving Cameroon and the wider Central African market with reliable and innovative building systems.',
+    "about.description": "Discover BATI PROFIL through three divisions: Construction Materials, Construction Solutions for residential and industrial projects, and BATI IRRIG for irrigation.",
     'about.galleryDesc': 'Explore our state-of-the-art production facility and advanced machinery.',
     'about.certDesc': 'Our commitment to quality is backed by international industry standards.',
     'about.feature1': 'Fast delivery across Africa',
@@ -112,15 +112,15 @@ const translations: Record<Language, Record<string, string>> = {
     // About Page - Hero
     'about.breadcrumb.home': 'Home',
     'about.breadcrumb.about': 'About Us',
-    'about.hero.title': 'Engineering the Skeleton of Modern Architecture.',
-    'about.hero.description': 'Bati Profils is a leader in precision-engineered drywall systems, delivering the structural integrity required for the CEMAC region\'s most ambitious construction projects.',
+    "about.hero.title": "Three divisions. One place to start.",
+    "about.hero.description": "BATI PROFIL brings together construction materials, residential and industrial construction, and irrigation solutions through BATI IRRIG. Based in Douala, our team is your contact for discussing your project.",
     'about.hero.established': 'EST. 2015',
 
     // About Page - Mission & Vision
     'about.mission.title': 'Our Mission',
-    'about.mission.text': 'To provide high-performance drywall systems that simplify construction without compromising on structural integrity, ensuring every build in the CEMAC region stands on a foundation of excellence.',
+    "about.mission.text": "Help customers define their material, building and irrigation requirements with clear product information and project-focused discussions.",
     'about.vision.title': 'Our Vision',
-    'about.vision.text': 'To be the standard-bearer for industrial manufacturing across Central Africa, driving innovation in steel profile engineering and sustainable urban development.',
+    "about.vision.text": "Connect the materials used on site with the buildings and irrigation projects they serve.",
 
     // About Page - Manufacturing Process
     'about.process.title': 'Our Manufacturing Process',
@@ -132,18 +132,18 @@ const translations: Record<Language, Record<string, string>> = {
     'about.process.desc3': 'Strategically distributed from our Douala hub to construction sites across Central Africa.',
 
     // About Page - Leadership & Regional Reach
-    'about.leadership.title': 'Dominating the CEMAC Region',
-    'about.leadership.heading': 'From Douala to the Continent.',
-    'about.leadership.para1': 'Established in 2015, Bati Profils identified a gap in the Central African market for high-standard drywall components. Today, we bridge that gap by operating one of the most technologically advanced roll-forming facilities in Cameroon.',
-    'about.leadership.para2': 'Our logistics network ensures that whether you are building a commercial hub in Libreville or an educational facility in Bangui, our profiles arrive on time, every time.',
+    "about.leadership.title": "Based in Douala",
+    "about.leadership.heading": "Tell us about your site.",
+    "about.leadership.para1": "From plasterboards and metal profiles to residential, industrial and irrigation projects, start by sharing your needs with BATI PROFIL.",
+    "about.leadership.para2": "Send your site location, plans and quantities so our team can discuss the appropriate division and next steps with you.",
     'about.leadership.button': 'Request Company Profile',
 
     // Contact Page
-    'contact.directProcurement': 'Direct Procurement',
+    "contact.directProcurement": "Your project",
     'contact.contactUs': 'Contact Us',
-    'contact.heroDescription': 'Submit your construction project specs below to route your bill of quantities or custom framing request directly to our commercial office desk via WhatsApp.',
+    "contact.heroDescription": "Contact us about construction materials, a residential or industrial building, or a BATI IRRIG irrigation project. This form prepares your enquiry in WhatsApp.",
     'contact.headquartersOffice': 'Headquarters Office',
-    'contact.officeDescription': 'Our local manufacturing units and administrative hubs remain positioned to facilitate rapid submittal processing across central logistical corridors.',
+    "contact.officeDescription": "Reach our team in Douala to discuss materials, construction or irrigation.",
     'contact.callingDesk': 'Calling Desk',
     'contact.availabilityWindow': 'Availability Window',
     'contact.emailSubmittals': 'Email Submittals',
@@ -239,7 +239,7 @@ const translations: Record<Language, Record<string, string>> = {
     'about.profile': 'Profil',
     'about.gallery': 'Galerie de l\'Usine',
     'about.certifications': 'Nos Certifications',
-    'about.description': 'Bati Profils est une entreprise de fabrication moderne spécialisée dans les systèmes de profilés de cloison sèche. Avec une technologie de production avancée et une équipe compétente, nous livrons des solutions de haute qualité, durables et rentables adaptées à l\'industrie de la construction. Basée à Douala, nous nous engageons à servir le Cameroun et le marché d\'Afrique centrale plus large avec des systèmes de construction fiables et innovants.',
+    "about.description": "Découvrez BATI PROFIL à travers trois pôles : Matériaux de construction, Solutions de construction résidentielle et industrielle, et BATI IRRIG pour l’irrigation.",
     'about.galleryDesc': 'Explorez nos installations de production ultramodernes et nos machines avancées.',
     'about.certDesc': 'Notre engagement envers la qualité est soutenu par les normes internationales de l\'industrie.',
     'about.feature1': 'Livraison rapide partout en Afrique',
@@ -313,15 +313,15 @@ const translations: Record<Language, Record<string, string>> = {
     // About Page - Hero
     'about.breadcrumb.home': 'Accueil',
     'about.breadcrumb.about': 'À Propos',
-    'about.hero.title': 'Concevoir le Squelette de l\'Architecture Moderne.',
-    'about.hero.description': 'Bati Profils est un leader dans les systèmes de cloisons sèches d\'ingénierie de précision, offrant l\'intégrité structurelle requise pour les projets de construction les plus ambitieux de la région de la CEMAC.',
+    "about.hero.title": "Trois pôles. Un point de départ.",
+    "about.hero.description": "BATI PROFIL réunit les matériaux de construction, la construction résidentielle et industrielle, et les solutions d’irrigation BATI IRRIG. Notre équipe à Douala est votre interlocuteur pour échanger sur votre projet.",
     'about.hero.established': 'DEPUIS 2015',
 
     // About Page - Mission & Vision
     'about.mission.title': 'Notre Mission',
-    'about.mission.text': 'Fournir des systèmes de cloisons sèches haute performance qui simplifient la construction sans compromettre l\'intégrité structurelle, garantissant que chaque construction dans la région CEMAC repose sur une fondation d\'excellence.',
+    "about.mission.text": "Accompagner la définition des besoins en matériaux, construction et irrigation grâce à une information produit claire et des échanges centrés sur chaque projet.",
     'about.vision.title': 'Notre Vision',
-    'about.vision.text': 'Être le porte-étendard de la fabrication industrielle en Afrique centrale, en stimulant l\'innovation dans l\'ingénierie des profils d\'acier et le développement urbain durable.',
+    "about.vision.text": "Relier les matériaux utilisés sur les chantiers aux projets de construction et d’irrigation qu’ils accompagnent.",
 
     // About Page - Manufacturing Process
     'about.process.title': 'Notre Processus de Fabrication',
@@ -333,18 +333,18 @@ const translations: Record<Language, Record<string, string>> = {
     'about.process.desc3': 'Distribuée stratégiquement depuis notre centre de Douala vers les sites de construction en Afrique centrale.',
 
     // About Page - Leadership & Regional Reach
-    'about.leadership.title': 'Dominer la Région CEMAC',
-    'about.leadership.heading': 'De Douala au Continent.',
-    'about.leadership.para1': 'Fondée en 2015, Bati Profils a identifié une lacune sur le marché d\'Afrique centrale pour les composants de cloisons sèches de haute qualité. Aujourd\'hui, nous comblons cette lacune en exploitant l\'une des installations de profilage les plus technologiquement avancées du Cameroun.',
-    'about.leadership.para2': 'Notre réseau logistique assure que vous construisiez un centre commercial à Libreville ou une établissement d\'enseignement à Bangui, nos profilés arrivent à temps, toujours.',
+    "about.leadership.title": "Basés à Douala",
+    "about.leadership.heading": "Parlons de votre chantier.",
+    "about.leadership.para1": "Des plaques de plâtre et profilés métalliques aux projets résidentiels, industriels et d’irrigation, commencez par partager vos besoins avec BATI PROFIL.",
+    "about.leadership.para2": "Indiquez la localisation, les plans et les quantités afin que notre équipe puisse vous orienter vers le pôle concerné et échanger sur les prochaines étapes.",
     'about.leadership.button': 'Demander le Profil de l\'Entreprise',
 
     // Contact Page
-    'contact.directProcurement': 'Approvisionnement Direct',
+    "contact.directProcurement": "Votre projet",
     'contact.contactUs': 'Nous Contacter',
-    'contact.heroDescription': 'Soumettez les spécifications de votre projet de construction ci-dessous pour acheminer votre devis ou demande de cadre personnalisé directement à notre bureau commercial via WhatsApp.',
+    "contact.heroDescription": "Contactez-nous pour des matériaux, une construction résidentielle ou industrielle, ou un projet d’irrigation BATI IRRIG. Ce formulaire prépare votre demande dans WhatsApp.",
     'contact.headquartersOffice': 'Bureau Siège',
-    'contact.officeDescription': 'Nos unités de fabrication locales et nos centres administratifs restent positionnés pour faciliter le traitement rapide des demandes dans les corridors logistiques centraux.',
+    "contact.officeDescription": "Contactez notre équipe à Douala pour vos besoins en matériaux, construction ou irrigation.",
     'contact.callingDesk': 'Bureau Téléphonique',
     'contact.availabilityWindow': 'Fenêtre de Disponibilité',
     'contact.emailSubmittals': 'Soumissions par Email',
@@ -417,20 +417,29 @@ const translations: Record<Language, Record<string, string>> = {
   },
 };
 
+let fallbackLanguage: Language = 'fr';
+function readLanguage(): Language {
+  try {
+    const saved = localStorage.getItem('language');
+    return saved === 'en' || saved === 'fr' ? saved : fallbackLanguage;
+  } catch { return fallbackLanguage; }
+}
+function subscribeLanguage(callback: () => void) {
+  window.addEventListener('storage', callback);
+  window.addEventListener('language-change', callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener('language-change', callback);
+  };
+}
+const serverLanguage = (): Language => 'fr';
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>('fr');
-
-  // Hydrate from localStorage on mount
-  useEffect(() => {
-    const savedLanguage = localStorage.getItem('language') as Language;
-    if (savedLanguage && (savedLanguage === 'en' || savedLanguage === 'fr')) {
-      setLanguageState(savedLanguage);
-    }
-  }, []);
-
+  const language = useSyncExternalStore(subscribeLanguage, readLanguage, serverLanguage);
+  useEffect(() => { document.documentElement.lang = language; }, [language]);
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    localStorage.setItem('language', lang);
+    fallbackLanguage = lang;
+    try { localStorage.setItem('language', lang); } catch { /* Keep language switching available when storage is blocked. */ }
+    window.dispatchEvent(new Event('language-change'));
   };
 
   const t = (key: string): string => {

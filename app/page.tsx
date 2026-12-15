@@ -1,29 +1,11 @@
-import Nav from '@/components/Nav'
-import HomeShowcase  from '@/components/HomeShowcase'
-import HotProducts from '@/components/HomeProducts';
-import HomeContractors from '@/components/HomeContractors'; 
-import HomeAbout from '@/components/HomeAbout';
-import HomeChoose from '@/components/HomeChoose';
-import HomeFeatured from '@/components/HomeFeatured';
-import HomeTestimonials from '@/components/HomeTestimonials';
-import HomePartnership from '@/components/HomePartnership';
+import type { Metadata } from 'next';
+import Nav from '@/components/Nav';
+import HomeShowcase from '@/components/HomeShowcase';
+import HomeProducts from '@/components/HomeProducts';
+import Divisions from '@/components/Divisions';
 import Footer from '@/components/Footer';
-import FloatingWhatsapp from '@/components/FloatingWhatsapp'
+import FloatingWhatsapp from '@/components/FloatingWhatsapp';
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 export default function Home() {
- 
-  return (
-    <div>
-      <Nav />
-      <HomeShowcase />
-      <HotProducts />
-      <HomeContractors />
-      <HomeAbout />
-      <HomeChoose />
-      <HomeFeatured />
-      <HomeTestimonials />
-      <HomePartnership />
-      <Footer /> 
-      <FloatingWhatsapp />
-    </div>
-  );
+  return <><Nav /><main><HomeShowcase /><Divisions /><HomeProducts /></main><Footer /><FloatingWhatsapp /></>;
 }

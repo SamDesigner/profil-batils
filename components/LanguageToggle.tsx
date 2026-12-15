@@ -21,8 +21,10 @@ const LanguageToggle = () => {
     <div className="relative">
       {/* Trigger Button based on image_2e7437.png */}
       <button
+        aria-label={language === 'fr' ? 'Choisir la langue' : 'Choose language'}
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 group focus:outline-none"
+        className="flex min-h-11 items-center gap-2 group"
       >
         <div className="relative w-8 h-8 overflow-hidden rounded-full border border-gray-100 shadow-sm transition-transform group-hover:scale-105">
           <Image
