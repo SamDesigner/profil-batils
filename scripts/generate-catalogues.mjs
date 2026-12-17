@@ -27,7 +27,7 @@ try {
     for (const d of divisions) main += '<div class="division"><h3>' + d.number + ' / ' + escape(d.title[lang]) + '</h3><p>' + escape(d.description[lang]) + '</p></div>';
     main += contact + footer('BATI PROFIL', 1) + '</section>';
     for (let offset = 0; offset < products.length; offset += 2) {
-      main += '<section><div class="eyebrow">BATI PROFIL / ' + (fr ? 'Matériaux de construction' : 'Construction Materials') + '</div><h2>' + (fr ? 'Notre sélection de matériaux' : 'Our materials range') + '</h2>';
+      main += '<section><div class="eyebrow">BATI PROFIL / ' + (fr ? 'Produits de construction' : 'Construction Products') + '</div><h2>' + (fr ? 'Notre sélection de matériaux' : 'Our materials range') + '</h2>';
       for (const product of products.slice(offset, offset + 2)) {
         main += '<article class="product"><div class="product-top"><div><img src="' + await image(product) + '" alt=""><div class="muted">' + (product.illustration ? (fr ? 'Illustration du produit' : 'Product illustration') : '') + '</div></div><div><div class="eyebrow">' + categories[product.category][lang] + '</div><h3>' + escape(product.name[lang]) + '</h3></div></div><p>' + escape(product.description[lang]) + '</p><p><strong>' + (fr ? 'Utilisation : ' : 'Application: ') + '</strong>' + escape(product.use[lang]) + '</p></article>';
       }

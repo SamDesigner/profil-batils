@@ -1,18 +1,87 @@
-'use client';
-import Image from 'next/image';
-import Link from 'next/link';
-import { useLanguage } from '@/context/LanguageContext';
-import { products } from '@/lib/catalogue';
-export default function HomeProducts() {
-  const { language } = useLanguage();
-  const fr = language === 'fr';
-  return <section className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-    <div className="flex flex-wrap items-end justify-between gap-5"><div><p className="text-sm font-bold uppercase tracking-widest text-gray-500">{fr ? 'Matériaux de construction' : 'Construction Materials'}</p><h2 className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">{fr ? 'Vos essentiels de chantier.' : 'Your building essentials.'}</h2></div><Link href="/products" className="font-bold underline underline-offset-4">{fr ? 'Voir tous les produits' : 'View all products'} →</Link></div>
-    <div className="mt-10 grid gap-6 md:grid-cols-3">
-      {products.slice(0, 3).map(product => <Link key={product.id} href={`/products#${product.id}`} className="overflow-hidden rounded-xl border border-gray-200 transition hover:border-gray-500">
-        <div className="relative aspect-[3/2] bg-[#f6f5f0]"><Image src={product.image} alt={product.name[language]} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-contain" /><span className="absolute bottom-3 right-3 rounded bg-white/90 px-2 py-1 text-xs text-gray-600">{fr ? 'Illustration du produit' : 'Product illustration'}</span></div>
-        <div className="p-6"><h3 className="text-xl font-bold">{product.name[language]}</h3><p className="mt-3 text-sm leading-7 text-gray-600">{product.description[language]}</p><span className="mt-6 inline-block text-sm font-bold">{fr ? 'Découvrir le produit' : 'Explore product'} →</span></div>
-      </Link>)}
+"use client";
+
+import Image from "next/image";
+import { useLanguage } from "@/context/LanguageContext";
+
+// 1. Updated the interface to match your actual data keys
+interface Product {
+  name: string;
+  src: string;
+}
+
+interface ProductCardProps {
+  product: Product;
+}
+
+const products: Product[] = [
+  { name: "UW Profile", src: "/images/UwProfile.png" },
+  { name: "CW Profile", src: "/images/CwProfile.png" },
+  { name: "L-Angle Profile", src: "/images/LAngle.png" },
+  { name: "F Profile", src: "/images/FProfile.png" },
+];
+
+export default function HotProducts() {
+  const { t } = useLanguage();
+  const firstRow = products.slice(0, 2);
+  const secondRow = products.slice(2, 4);
+
+  return (
+    <section className="bg-white py-12 px-4 md:px-8 font-sans">
+      <div className="max-w-7xl mx-auto space-y-12"> {/* Changed to max-w-7xl for consistency with your other sections */}
+        
+        {/* FIRST ROW OF CARDS */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
+          {firstRow.map((product, index) => (
+            <ProductCard key={index} product={product} />
+          ))}
+        </div>
+
+        {/* MIDDLE TITLE DIVIDER */}
+        <div className="flex items-center justify-center gap-6 py-4">
+          <div className="flex flex-col gap-1 flex-1 max-w-62.5">
+            <div className="h-px bg-yellow-400 w-full" />
+          </div>
+          
+          <h2 className="text-xl md:text-2xl font-black text-gray-900 tracking-tight whitespace-nowrap uppercase">
+            {t('products.title')}
+          </h2>
+          
+          <div className="flex flex-col gap-1 flex-1 max-w-62.5">
+            <div className="h-px bg-yellow-400 w-full" />
+          </div>
+        </div>
+
+        {/* SECOND ROW OF CARDS */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
+          {secondRow.map((product, index) => (
+            <ProductCard key={index} product={product} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ProductCard({ product }: ProductCardProps) {
+  return (
+    <div className="relative bg-white shadow-[0_15px_35px_rgba(0,0,0,0.12)] group overflow-hidden">
+      <div className="relative aspect-video w-full">
+        <Image
+          src={product.src}
+          alt={product.name}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      </div>
+
+      <div className="absolute bottom-4 left-0 right-0 flex justify-center">
+        <div className="w-[92%] bg-white/40 backdrop-blur-sm py-2.5 shadow-sm border border-white/40">
+          <p className="text-center text-gray-800 font-bold text-sm md:text-base tracking-wide">
+            {product.name}
+          </p>
+        </div>
+      </div>
     </div>
-  </section>;
+  );
 }

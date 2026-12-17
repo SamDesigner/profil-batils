@@ -8,7 +8,7 @@ export default function ContactPage() {
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
-    projectType: "Construction Materials",
+    projectType: "Construction Products",
     message: "",
   });
 
@@ -61,7 +61,7 @@ export default function ContactPage() {
       setFormData({
         fullName: "",
         email: "",
-        projectType: "Construction Materials",
+        projectType: "Construction Products",
         message: "",
       });
 
@@ -219,7 +219,7 @@ export default function ContactPage() {
                   onChange={handleChange}
                   className="w-full bg-gray-50 border-2 border-gray-200 px-4 py-3 text-sm font-bold uppercase tracking-wider focus:outline-none focus:border-black focus:bg-white transition-all rounded-none disabled:opacity-50"
                 >
-                  <option value="Construction Materials">{language === 'fr' ? 'Matériaux de construction' : 'Construction Materials'}</option>
+                  <option value="Construction Products">{language === 'fr' ? 'Produits de construction' : 'Construction Products'}</option>
                   <option value="Residential Construction">{language === 'fr' ? 'Construction résidentielle' : 'Residential construction'}</option>
                   <option value="Industrial Construction">{language === 'fr' ? 'Construction industrielle' : 'Industrial construction'}</option>
                   <option value="BATI IRRIG">{language === 'fr' ? 'BATI IRRIG — Irrigation' : 'BATI IRRIG — Irrigation'}</option>
