@@ -82,9 +82,9 @@ const PRODUCTS_DATA: ProductType[] = [
   ...catalogueProducts,
 ];
 
-export default function PageContent() {
+export default function PageContent({ initialCategory = "All" }: { initialCategory?: string }) {
   const { t, language } = useLanguage(); // Pulling global language state ('en' or 'fr')
-  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [activeCategory, setActiveCategory] = useState<string>(initialCategory);
   const [selectedProduct, setSelectedProduct] = useState<ProductType | null>(null);
 
   const categories = ["All", "Partition", "Ceiling", "Plasterboards", "PlastersFinishing", "RigipsPlasters"];

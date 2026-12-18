@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
-import { MapPin, Building2, Layers, X, ArrowUpRight } from "lucide-react";
+import { MapPin, Building2, Layers, X, ArrowUpRight, FolderOpen } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext"; // Importing your language context hook
 
@@ -17,10 +17,30 @@ interface ProjectType {
   sector: "Commercial" | "Residential" | "Industrial" | "Infrastructure";
   scope: LocalizedString;
   image: string;
+  gallery?: string[];
   details: LocalizedString;
 }
 
 const PROJECTS_DATA: ProjectType[] = [
+  {
+    id: "proj-karaman",
+    title: {
+      en: "Karaman Residence",
+      fr: "Résidence Karaman"
+    },
+    location: "Karaman, Türkiye",
+    sector: "Residential",
+    scope: {
+      en: "Modern two-storey residence with a full-height glass atrium and drywall interiors.",
+      fr: "Résidence moderne à deux niveaux avec atrium vitré toute hauteur et aménagements intérieurs en plaques de plâtre."
+    },
+    image: "/images/projects/karaman/karaman-1.webp",
+    gallery: Array.from({ length: 7 }, (_, i) => `/images/projects/karaman/karaman-${i + 1}.webp`),
+    details: {
+      en: "A contemporary residence defined by a full-height glazed atrium, a smooth render façade and deep blue-framed windows. Inside, lightweight steel framing supports clean plasterboard partitions and suspended ceilings, including a recessed ceiling with integrated linear lighting in the open kitchen and dining space. The double-height entrance hall, bright circulation areas and comfortable living rooms show how dry construction systems deliver precise, modern finishes quickly and cleanly.",
+      fr: "Une résidence contemporaine marquée par un atrium entièrement vitré, une façade enduite lisse et des fenêtres encadrées de bleu profond. À l'intérieur, une ossature en acier léger porte des cloisons et des plafonds suspendus en plaques de plâtre aux lignes nettes, dont un plafond décaissé avec éclairage linéaire intégré dans l'espace cuisine-salle à manger. Le hall d'entrée en double hauteur, les circulations lumineuses et les pièces de vie confortables montrent comment les systèmes de construction sèche offrent des finitions modernes et précises, rapidement et proprement."
+    }
+  },
   {
     id: "proj-1",
     title: {
@@ -77,16 +97,22 @@ const PROJECTS_DATA: ProjectType[] = [
   }
 ];
 
-export default function ProjectsPage() {
+export default function ProjectsPage({ initialFilter = "All" }: { initialFilter?: string }) {
   const { language } = useLanguage();
-  const [activeFilter, setActiveFilter] = useState<string>("All");
+  const [activeFilter, setActiveFilter] = useState<string>(initialFilter);
   const [selectedProject, setSelectedProject] = useState<ProjectType | null>(null);
+  const [activeImage, setActiveImage] = useState(0);
+
+  const openProject = (project: ProjectType) => {
+    setActiveImage(0);
+    setSelectedProject(project);
+  };
 
   // Type-safe locale fallback assessment variable
   const activeLocale = (language === "fr" ? "fr" : "en") as "en" | "fr";
 
   // Dynamic filter lists keys mapping translation tokens
-  const filters = ["All", "Commercial", "Industrial", "Infrastructure"];
+  const filters = ["All", "Residential", "Commercial", "Industrial", "Infrastructure"];
 
   const filteredProjects = activeFilter === "All"
     ? PROJECTS_DATA
@@ -184,7 +210,7 @@ export default function ProjectsPage() {
                 {/* Footer Trigger Button */}
                 <div className="p-6 pt-0">
                   <button
-                    onClick={() => setSelectedProject(project)}
+                    onClick={() => openProject(project)}
                     className="w-full flex items-center justify-between bg-gray-50 hover:bg-black group-hover:bg-[#FFCC29] text-black p-4 border border-black transition-all font-bold text-xs uppercase tracking-wider"
                   >
                     <span>{activeLocale === "fr" ? "Voir Spécifications Techniques" : "View Project Specifications"}</span>
@@ -195,6 +221,18 @@ export default function ProjectsPage() {
             ))}
           </AnimatePresence>
         </div>
+
+        {filteredProjects.length === 0 && (
+          <div className="flex flex-col items-center justify-center text-center py-20 border-2 border-dashed border-gray-200">
+            <FolderOpen size={48} strokeWidth={1.5} className="text-[#FFCC29] mb-4" />
+            <p className="text-lg font-black uppercase tracking-tight text-gray-900">
+              {activeLocale === "fr" ? "Aucun projet répertorié pour le moment" : "No projects listed yet"}
+            </p>
+            <p className="text-sm text-gray-500 mt-2">
+              {activeLocale === "fr" ? "Revenez bientôt pour découvrir nos réalisations dans ce secteur." : "Check back soon to see our work in this sector."}
+            </p>
+          </div>
+        )}
       </section>
 
       {/* 4. TECHNICAL PROJECT DETAIL MODAL */}
@@ -228,14 +266,30 @@ export default function ProjectsPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
                 {/* Media Column */}
-                <div className="relative aspect-4/3 w-full bg-gray-100 border-2 border-black">
-                  <Image
-                    src={selectedProject.image}
-                    alt={selectedProject.title[activeLocale]}
-                    fill
-                    className="object-cover"
-                    sizes="400px"
-                  />
+                <div className="space-y-3">
+                  <div className="relative aspect-4/3 w-full bg-gray-100 border-2 border-black">
+                    <Image
+                      src={selectedProject.gallery?.[activeImage] ?? selectedProject.image}
+                      alt={selectedProject.title[activeLocale]}
+                      fill
+                      className="object-cover"
+                      sizes="400px"
+                    />
+                  </div>
+                  {selectedProject.gallery && (
+                    <div className="grid grid-cols-5 gap-2">
+                      {selectedProject.gallery.map((src, i) => (
+                        <button
+                          key={src}
+                          onClick={() => setActiveImage(i)}
+                          aria-label={`${selectedProject.title[activeLocale]} ${i + 1}`}
+                          className={`relative aspect-square border-2 transition-colors ${i === activeImage ? 'border-[#FFCC29]' : 'border-transparent hover:border-black'}`}
+                        >
+                          <Image src={src} alt="" fill className="object-cover" sizes="80px" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Meta Description Column */}

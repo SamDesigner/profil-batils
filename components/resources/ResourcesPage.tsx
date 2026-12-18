@@ -185,11 +185,11 @@ const DOWNLOADABLE_RESOURCES: ResourceType[] = [
 
 type FilterLangType = "all" | "en" | "fr";
 
-export default function ResourcesPage() {
+export default function ResourcesPage({ initialCategory = "All" }: { initialCategory?: string }) {
   const { language } = useLanguage(); // Connected to global toggle system
   const isFrench = language === "fr";
 
-  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [activeCategory, setActiveCategory] = useState<string>(initialCategory);
   const [currentLang, setCurrentLang] = useState<FilterLangType>("all");
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
