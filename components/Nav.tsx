@@ -40,9 +40,10 @@ const Nav = () => {
   const Links: NavLink[] = [
     { href: '/', label: t('nav.home') },
     {
-      href: '/about', label: t('nav.about'), activePaths: ['/production-gallery'],
+      href: '/about', label: t('nav.about'), activePaths: ['/production-gallery', '/construction-solutions'],
       children: [
         { href: '/about', label: t('footer.companyProfile') },
+        { href: '/construction-solutions/', label: fr ? 'Notre système' : 'Our System' },
         { href: '/production-gallery', label: t('gallery.title') },
       ],
     },

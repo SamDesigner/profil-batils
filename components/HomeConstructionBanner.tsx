@@ -37,8 +37,8 @@ export default function HomeConstructionBanner() {
               ? 'Derrière chaque structure, il y a un projet qui compte. Avec nos solutions en acier léger et l’accompagnement de notre équipe, donnez forme à vos espaces, de la conception à la mise en œuvre.'
               : 'Behind every structure is a project that matters. With our light steel solutions and the support of our team, bring your spaces to life, from design through to construction.'}
           </p>
-          <Link href="/contact/" className={styles.link}>
-            {fr ? 'Parlons de votre projet' : 'Let’s talk about your project'}
+          <Link href="/construction-solutions/" className={styles.link}>
+            {fr ? 'Découvrir notre système' : 'Explore our system'}
             <ArrowUpRight size={20} aria-hidden="true" />
           </Link>
         </div>
