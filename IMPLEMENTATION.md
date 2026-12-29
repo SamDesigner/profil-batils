@@ -42,3 +42,16 @@ node scripts/verify-site.mjs
 With that browser running, `node scripts/generate-catalogues.mjs` regenerates the four PDFs from the shared content. The generator checks page overflow and creates review screenshots. Run the production build again after regenerating PDFs to copy them into `out/`. PDFs are published under `public/documents/`.
 
 No deployment has been performed.
+
+## Client project portfolio
+
+The placeholder references on the homepage and Projects listing have been replaced with the eight supplied project packages. Each reference has a bilingual detail page at `/projects/<sector>/<project-slug>/`, a captioned gallery and an accessible image viewer with zoom, keyboard navigation and swipe support. Sector filters include education and architecture; mixed-use references can appear in more than one filter while retaining one canonical detail URL.
+
+- `lib/projects.ts`: public bilingual project descriptions, facts, captions, media classifications and related-project links.
+- `lib/project-assets.json`: mappings from the 53 supplied image files to their web copies, including source filenames and checksums. One identical BEM image was deduplicated.
+- `scripts/import-project-assets.mjs`: generates full-size WebP images and thumbnails from the local import manifest without altering the original client archives.
+- `scripts/verify-project-portfolio.mjs`: verifies source-image mappings, filters, search, all detail pages in both languages and four viewport sizes, galleries, keyboard/focus behaviour, swipe navigation and homepage links.
+- `docs/project-content-sources.md`: evidence and content boundaries for each project.
+- `docs/client-project-questions.md`: client-ready wording for the missing AFI, LERA and TCC details.
+
+Unconfirmed locations and contractual roles are omitted from the public pages. Architectural visualisations and design plans are labelled separately from photographs. Ellysium’s confidential owner is not published.

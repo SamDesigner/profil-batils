@@ -1,81 +1,125 @@
-"use client";
-import React from "react";
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useLanguage } from "@/context/LanguageContext";
+'use client';
 
-const PARTNERS = [
-  { name: "Laboc", logo: "/images/laboc.svg" },
-  { name: "Emir Cavus", logo: "/images/emir.svg" },
-  { name: "SID", logo: "/images/sid.svg" },
-  { name: "Vision", logo: "/images/vision.svg" },
-  // Duplicate for seamless loop
-  { name: "Laboc-clone", logo: "/images/laboc.svg" },
-  { name: "Emir-clone", logo: "/images/emir.svg" },
-  { name: "SID-clone", logo: "/images/sid.svg" },
-  { name: "Vision-clone", logo: "/images/vision.svg" },
+import Image from 'next/image';
+import { ArrowUpRight, Globe2, Mail, MapPin } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
+import iabocLogo from '@/public/images/laboc.svg';
+import cdmLogo from '@/public/images/partners/cdm.png';
+import ccsLogo from '@/public/images/partners/ccs.png';
+import styles from './HomePartnership.module.css';
+
+const featuredPartners = [
+  {
+    id: 'iaboc',
+    name: 'IABOC',
+    logo: iabocLogo,
+    logoWidth: 170,
+    color: '#ffffff',
+    href: 'https://iaboc.org',
+    website: true,
+  },
+  {
+    id: 'cdm',
+    name: 'Concept, Design & Material',
+    logo: cdmLogo,
+    logoWidth: 236,
+    color: '#12453c',
+    href: 'https://conceptdesignmaterial.com',
+    website: true,
+  },
+  {
+    id: 'ccs',
+    name: 'Carthago Consulting & Services',
+    logo: ccsLogo,
+    logoWidth: 240,
+    color: '#011d44',
+    href: 'mailto:carthago.consulting.services@gmail.com',
+    website: false,
+  },
+];
+
+const otherPartners = [
+  { name: 'Emir Cavus', logo: '/images/emir.svg' },
+  { name: 'SID', logo: '/images/sid.svg' },
+  { name: 'Vision Steel', logo: '/images/vision.svg' },
 ];
 
 export default function OurPartners() {
   const { t } = useLanguage();
 
   return (
-    <section className="bg-white py-20 px-4 overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-lg md:text-xl font-bold uppercase tracking-[0.2em] text-gray-800">
-            {t('partners.title')}
-          </h2>
-        </div>
+    <section id="partners" aria-labelledby="partners-heading" className={styles.section}>
+      <div className={styles.pattern} aria-hidden="true" />
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <div>
+            <p className={styles.eyebrow}>{t('partners.title')}</p>
+            <h2 id="partners-heading" className={styles.heading}>
+              {t('partners.heading')}
+              <span>{t('partners.headingAccent')}</span>
+            </h2>
+          </div>
+          <p className={styles.introduction}>{t('partners.description')}</p>
+        </header>
 
-        <div className="relative flex items-center group">
-          
-          {/* Manual Nav - Left (Hidden on mobile, visible on group hover) */}
-          <button className="absolute left-0 z-20 bg-white/80 backdrop-blur-md p-3 rounded-full shadow-lg border border-gray-100 opacity-0 group-hover:opacity-100 transition-opacity hidden md:block hover:bg-yellow-400">
-            <ChevronLeft size={24} />
-          </button>
+        <div className={styles.cards}>
+          {featuredPartners.map((partner, index) => {
+            const ContactIcon = partner.website ? Globe2 : Mail;
 
-          {/* The Marquee Container */}
-          <div className="flex w-full overflow-hidden relative">
-            <motion.div 
-              className="flex gap-12 md:gap-24 items-center whitespace-nowrap py-4"
-              animate={{
-                x: ["0%", "-50%"], // Moves halfway because the list is duplicated
-              }}
-              transition={{
-                duration: 25, // Adjust speed here
-                ease: "linear",
-                repeat: Infinity,
-              }}
-            >
-              {PARTNERS.map((partner, idx) => (
-                <div 
-                  key={idx} 
-                  className="relative w-32 md:w-48 h-20 md:h-28 shrink-0"
-                >
-                  {/* grayscale opacity-60 hover:grayscale-0 */}
+            return (
+              <article key={partner.id} className={styles.card} aria-labelledby={`partner-${partner.id}`}>
+                <div className={`${styles.logoPanel} ${partner.id === 'iaboc' ? styles.lightLogoPanel : ''}`} style={{ backgroundColor: partner.color }}>
+                  <span className={styles.cardNumber} aria-hidden="true">0{index + 1}</span>
                   <Image
                     src={partner.logo}
-                    alt={partner.name}
-                    fill
-                    className="object-contain  hover:opacity-100 hover:scale-110 transition-all duration-500 cursor-pointer"
+                    alt=""
+                    className={styles.featuredLogo}
+                    style={{ width: partner.logoWidth, height: 'auto' }}
                   />
                 </div>
-              ))}
-            </motion.div>
+                <div className={styles.cardBody}>
+                  <p className={styles.category}>
+                    <span aria-hidden="true" />
+                    {t(`partners.${partner.id}.category`)}
+                  </p>
+                  <h3 id={`partner-${partner.id}`} className={styles.partnerName}>{partner.name}</h3>
+                  <p className={styles.description}>{t(`partners.${partner.id}.description`)}</p>
+                  <p className={styles.location}>
+                    <MapPin size={15} strokeWidth={1.6} aria-hidden="true" />
+                    {t(`partners.${partner.id}.location`)}
+                  </p>
+                  <a
+                    className={styles.partnerLink}
+                    href={partner.href}
+                    target={partner.website ? '_blank' : undefined}
+                    rel={partner.website ? 'noopener noreferrer' : undefined}
+                    aria-label={`${t(partner.website ? 'partners.visitWebsite' : 'partners.contact')} — ${partner.name}`}
+                  >
+                    <ContactIcon size={16} strokeWidth={1.7} aria-hidden="true" />
+                    <span>{t(partner.website ? 'partners.visitWebsite' : 'partners.contact')}</span>
+                    <ArrowUpRight className={styles.linkArrow} size={19} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
 
-            {/* Gradient Fades for a "Smooth" Edge transition */}
-            <div className="absolute inset-y-0 left-0 w-32 bg-linear-to-r from-white to-transparent z-10 pointer-events-none" />
-            <div className="absolute inset-y-0 right-0 w-32 bg-linear-to-l from-white to-transparent z-10 pointer-events-none" />
-          </div>
-
-          {/* Manual Nav - Right */}
-          <button className="absolute right-0 z-20 bg-white/80 backdrop-blur-md p-3 rounded-full shadow-lg border border-gray-100 opacity-0 group-hover:opacity-100 transition-opacity hidden md:block hover:bg-yellow-400">
-            <ChevronRight size={24} />
-          </button>
+        <div className={styles.otherPartners}>
+          <p className={styles.otherLabel}>{t('partners.alsoAlongside')}</p>
+          <ul className={styles.logoList}>
+            {otherPartners.map((partner) => (
+              <li key={partner.name} className={styles.logoItem}>
+                <Image
+                  src={partner.logo}
+                  alt={partner.name}
+                  width={140}
+                  height={84}
+                  className={styles.otherLogo}
+                />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

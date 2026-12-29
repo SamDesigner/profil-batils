@@ -1,0 +1,107 @@
+.section {
+  position: relative;
+  z-index: 1;
+  margin-top: 110px;
+  background: #fdcd25;
+  color: #191919;
+}
+
+.pattern {
+  position: absolute;
+  inset: 0;
+  background: url('/images/home-stats/background.png') center / cover;
+  mix-blend-mode: multiply;
+  opacity: .45;
+  pointer-events: none;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  max-width: 1280px;
+  min-height: 480px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
+.visual {
+  position: relative;
+  align-self: stretch;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.image {
+  position: absolute;
+  width: calc(100% + 200px);
+  max-width: none;
+  height: auto;
+  left: min(-32px, calc((1280px - 100vw) / 2 - 32px));
+  bottom: 0;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  padding: 64px 0 64px 116px;
+}
+
+.eyebrow {
+  margin-bottom: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.6;
+}
+
+.copy h2 {
+  max-width: 460px;
+  font-size: clamp(36px, 3.5vw, 52px);
+  line-height: 1.06;
+  font-weight: 800;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 420px;
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #34301d;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 28px;
+  padding-block: 12px;
+  border-bottom: 1px solid currentColor;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.link svg { transition: transform .2s ease; }
+.link:hover svg { transform: translate(3px, -3px); }
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .grid { min-height: 420px; }
+  .copy { padding: 48px 0 48px 72px; }
+  .image { width: calc(100% + 87px); }
+}
+
+@media (max-width: 899px) {
+  .section { margin-top: 80px; }
+  .grid { grid-template-columns: 1fr; padding-inline: 24px; }
+  .visual { height: clamp(180px, 45vw, 360px); }
+  .image { width: calc(100% + 48px); left: -24px; top: -60px; bottom: auto; }
+  .copy { padding: 36px 0 48px; max-width: 540px; }
+  .copy h2 { font-size: clamp(36px, 6vw, 48px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link svg { transition: none; }
+}

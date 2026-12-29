@@ -92,6 +92,7 @@ export default function UnifiedFooter() {
                             </h3>
                             <ul className="space-y-4 text-gray-300 text-sm font-medium">
                                 <li><Link href="/about" className="hover:text-[#FFCC29] transition-colors">{t('footer.companyProfile')}</Link></li>
+                                <li><Link href="/production-gallery" className="hover:text-[#FFCC29] transition-colors">{t('gallery.title')}</Link></li>
                                 <li><Link href="/resources" className="hover:text-[#FFCC29] transition-colors">{t('footer.certifications')}</Link></li>
                                 {/* <li><Link href="#" className="hover:text-[#FFCC29] transition-colors">{t('footer.media')}</Link></li> */}
                             </ul>

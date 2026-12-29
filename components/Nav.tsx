@@ -39,7 +39,13 @@ const Nav = () => {
 
   const Links: NavLink[] = [
     { href: '/', label: t('nav.home') },
-    { href: '/about', label: t('nav.about') },
+    {
+      href: '/about', label: t('nav.about'), activePaths: ['/production-gallery'],
+      children: [
+        { href: '/about', label: t('footer.companyProfile') },
+        { href: '/production-gallery', label: t('gallery.title') },
+      ],
+    },
     {
       href: '/products', label: t('nav.products'),
       children: productCategoryPages.map(p => ({ href: `/products/${p.slug}`, label: p.label[language] })),

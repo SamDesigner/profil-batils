@@ -14,6 +14,15 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 const translations: Record<Language, Record<string, string>> = {
   en: {
+    'gallery.title': 'Production gallery',
+    'gallery.explore': 'Explore the gallery',
+    // Home statistics
+    'stats.title': 'Proven experience',
+    'stats.experience.label': 'Years of\nexperience',
+    'stats.professionals.label': 'Qualified\nprofessionals',
+    'stats.network.value': 'Network',
+    'stats.network.label': 'Global\npartnerships',
+    'stats.projects.label': 'Complete project\nmanagement',
     // Navigation
     'nav.home': 'Home',
     'nav.about': 'About Us',
@@ -74,14 +83,6 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Featured Projects
     'projects.title': 'Featured Projects',
-    'projects.project1': 'Doula Office Complex',
-    'projects.desc1': 'We were entrusted with the interior partition and ceiling systems for a commercial office complex...',
-    'projects.project2': 'Libreville Residential Development (Gabon)',
-    'projects.desc2': 'For a high-end residential development in Libreville, we provided complete drywall profile...',
-    'projects.project3': 'Bangui Education Facility (Central African Republic)',
-    'projects.desc3': 'In Bangui, we delivered cost-effective drywall profile solutions for an educational facility...',
-    'projects.project4': 'Malabo Hotel (Equatorial Guinea)',
-    'projects.desc4': 'For a large hospitality project in Malabo, we supplied and supported the installation of...',
     'projects.seeMore': 'See more',
     'projects.explore': 'Explore our Projects',
 
@@ -95,6 +96,21 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Partners
     'partners.title': 'Our Partners',
+    'partners.heading': 'Expertise that works',
+    'partners.headingAccent': 'together for your project.',
+    'partners.description': 'Alongside trusted brands and specialists, we combine expertise and resources to deliver tailored solutions, from architectural design to engineering and construction.',
+    'partners.iaboc.category': 'Global trade partner',
+    'partners.iaboc.description': 'Over 20 years of construction experience, international partnerships and technical expertise supporting efficient, high-quality steel-frame building solutions.',
+    'partners.iaboc.location': 'Karaman, Türkiye',
+    'partners.cdm.category': 'Architectural consultants',
+    'partners.cdm.description': 'Architectural expertise and value engineering that bring together cost efficiency, functionality and design quality in every building solution.',
+    'partners.cdm.location': 'Karaman, Türkiye',
+    'partners.ccs.category': 'Engineering consultants',
+    'partners.ccs.description': 'Structural engineering, building services, infrastructure and utilities, geotechnics, hydraulics, energy and digital engineering: complementary skills for integrated projects.',
+    'partners.ccs.location': 'Conakry, Guinea',
+    'partners.visitWebsite': 'Visit website',
+    'partners.contact': 'Contact the team',
+    'partners.alsoAlongside': 'Also part of our partner network',
 
     // Footer
     'footer.cta': 'Ready to build your next project with confidence?',
@@ -181,10 +197,10 @@ const translations: Record<Language, Record<string, string>> = {
     'products.action.downloadAssetFr': 'Télécharger la fiche technique',
 
     // Projects Page
-    'projects.page.subtitle': 'Proven Infrastructure',
+    'projects.page.subtitle': 'Projects & Design Studies',
     'projects.page.title': 'Our',
     'projects.page.titleHighlight': 'Projects',
-    'projects.page.description': 'A comprehensive track record of precision-engineered steel profile applications across critical structural builds in the CEMAC region.',
+    'projects.page.description': 'Explore residential, administrative, educational, architectural and engineering references through detailed presentations and captioned galleries.',
     'projects.filter.label': 'Sector Filter:',
     'projects.filter.all': 'All',
     'projects.filter.commercial': 'Commercial',
@@ -219,6 +235,15 @@ const translations: Record<Language, Record<string, string>> = {
     'resources.empty.message': 'No technical documentation matching search parameters found.',
   },
   fr: {
+    'gallery.title': 'Galerie de production',
+    'gallery.explore': 'Explorer la galerie',
+    // Home statistics
+    'stats.title': 'Une expérience qui fait ses preuves',
+    'stats.experience.label': 'Ans\nd’expérience',
+    'stats.professionals.label': 'Professionnels\nqualifiés',
+    'stats.network.value': 'Réseau',
+    'stats.network.label': 'Partenariats\nmondiaux',
+    'stats.projects.label': 'Gestion complète\ndes projets',
     // Navigation
     'nav.home': 'Accueil',
     'nav.about': 'À Propos',
@@ -279,14 +304,6 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Featured Projects
     'projects.title': 'Projets en Vedette',
-    'projects.project1': 'Complexe de Bureaux de Douala',
-    'projects.desc1': 'Nous avons été chargés des systèmes de cloisons intérieures et de plafonds pour un complexe de bureaux commercial...',
-    'projects.project2': 'Développement Résidentiel de Libreville (Gabon)',
-    'projects.desc2': 'Pour un développement résidentiel haut de gamme à Libreville, nous avons fourni des profilés de cloison sèche complets...',
-    'projects.project3': 'Établissement Éducatif de Bangui (République Centrafricaine)',
-    'projects.desc3': 'À Bangui, nous avons livré des solutions de profilés de cloison sèche rentables pour un établissement d\'enseignement...',
-    'projects.project4': 'Hôtel Malabo (Guinée Équatoriale)',
-    'projects.desc4': 'Pour un grand projet d\'hôtellerie à Malabo, nous avons fourni et soutenu l\'installation de...',
     'projects.seeMore': 'Voir plus',
     'projects.explore': 'Explorez nos Projets',
 
@@ -300,6 +317,21 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Partners
     'partners.title': 'Nos Partenaires',
+    'partners.heading': 'Des expertises réunies',
+    'partners.headingAccent': 'pour vos projets.',
+    'partners.description': 'Aux côtés de marques et de spécialistes de confiance, nous réunissons expertises et ressources pour des solutions adaptées, de la conception architecturale à l’ingénierie et à la construction.',
+    'partners.iaboc.category': 'Partenaire commercial international',
+    'partners.iaboc.description': 'Plus de 20 ans d’expérience dans la construction, des partenariats internationaux et une expertise technique au service de bâtiments à ossature métallique performants et de qualité.',
+    'partners.iaboc.location': 'Karaman, Turquie',
+    'partners.cdm.category': 'Conseil en architecture',
+    'partners.cdm.description': 'Une expertise architecturale et une ingénierie de la valeur qui concilient maîtrise des coûts, fonctionnalité et qualité de conception pour chaque bâtiment.',
+    'partners.cdm.location': 'Karaman, Turquie',
+    'partners.ccs.category': 'Conseil en ingénierie',
+    'partners.ccs.description': 'Structures, équipements techniques du bâtiment, infrastructures et réseaux, géotechnique, hydraulique, énergie et ingénierie numérique : des compétences complémentaires pour des projets intégrés.',
+    'partners.ccs.location': 'Conakry, Guinée',
+    'partners.visitWebsite': 'Visiter le site',
+    'partners.contact': 'Contacter l’équipe',
+    'partners.alsoAlongside': 'Également à nos côtés',
 
     // Footer
     'footer.cta': 'Prêt à construire votre prochain projet en confiance?',
@@ -386,10 +418,10 @@ const translations: Record<Language, Record<string, string>> = {
     'products.action.downloadAssetFr': 'Télécharger la fiche technique',
 
     // Projects Page
-    'projects.page.subtitle': 'Infrastructure Éprouvée',
+    'projects.page.subtitle': 'Réalisations et études',
     'projects.page.title': 'Nos',
     'projects.page.titleHighlight': 'Projets',
-    'projects.page.description': 'Un bilan complet des applications de profils d\'acier d\'ingénierie de précision dans les constructions structurales critiques de la région CEMAC.',
+    'projects.page.description': 'Découvrez des références résidentielles, administratives, éducatives, architecturales et d’ingénierie à travers des présentations détaillées et des galeries commentées.',
     'projects.filter.label': 'Filtre Secteur:',
     'projects.filter.all': 'Tous',
     'projects.filter.commercial': 'Commercial',

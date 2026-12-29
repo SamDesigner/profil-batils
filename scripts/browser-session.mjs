@@ -4,6 +4,7 @@ export async function browserSession() {
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
   let id = 0;
   const pending = new Map();
+  const listeners = new Map();
   socket.onmessage = event => {
     const message = JSON.parse(event.data);
     if (message.id && pending.has(message.id)) {
@@ -11,6 +12,7 @@ export async function browserSession() {
       clearTimeout(timeout); pending.delete(message.id);
       if (message.error) reject(new Error(JSON.stringify(message.error))); else resolve(message.result);
     }
+    if (message.method) for (const listener of listeners.get(message.method) ?? []) listener(message.params);
   };
   const send = (method, params = {}) => new Promise((resolve, reject) => {
     const requestId = ++id;
@@ -31,5 +33,10 @@ export async function browserSession() {
     throw new Error('Condition not met: ' + expression);
   };
   await send('Page.enable');
-  return { send, evaluate, waitFor, close: async () => { socket.close(); await fetch('http://127.0.0.1:9223/json/close/' + target.id); } };
+  const on = (method, listener) => {
+    if (!listeners.has(method)) listeners.set(method, new Set());
+    listeners.get(method).add(listener);
+    return () => listeners.get(method)?.delete(listener);
+  };
+  return { send, evaluate, waitFor, on, close: async () => { socket.close(); await fetch('http://127.0.0.1:9223/json/close/' + target.id); } };
 }

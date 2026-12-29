@@ -1,0 +1,388 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 96px 24px 64px;
+  background: #f6f6f2;
+  color: #20231f;
+  scroll-margin-top: 100px;
+}
+
+.pattern {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: url('/images/home-stats/background.png') no-repeat right top / 1000px auto;
+  mix-blend-mode: multiply;
+  opacity: 0.65;
+  mask-image: linear-gradient(to bottom, #000, transparent 70%);
+}
+
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: end;
+  gap: 56px;
+  margin-bottom: 44px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 3px;
+  background: var(--primary);
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 46px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.heading span {
+  display: block;
+  color: #777b70;
+}
+
+.introduction {
+  max-width: 380px;
+  margin-bottom: 4px;
+  color: #666a60;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e3e5dc;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(26 36 22 / 2%);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.logoPanel {
+  position: relative;
+  display: flex;
+  height: 172px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.cardNumber {
+  position: absolute;
+  top: 17px;
+  right: 20px;
+  color: rgb(255 255 255 / 50%);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.lightLogoPanel {
+  border-bottom: 1px solid #ebede5;
+  padding-block: 12px;
+}
+
+.lightLogoPanel .cardNumber {
+  color: #8a9084;
+}
+
+.featuredLogo {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 28px 26px 0;
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #64685d;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.category span {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.partnerName {
+  min-height: 54px;
+  margin-bottom: 14px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.description {
+  flex: 1;
+  margin-bottom: 24px;
+  color: #686d64;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 20px;
+  color: #656a60;
+  font-size: 12px;
+}
+
+.location svg {
+  flex: none;
+}
+
+.partnerLink {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  gap: 9px;
+  border-top: 1px solid #ebede5;
+  color: #252a23;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.linkArrow {
+  margin-left: auto;
+  transition: transform 150ms ease;
+}
+
+.partnerLink:hover {
+  color: #8c6600;
+}
+
+.partnerLink:hover .linkArrow {
+  transform: translate(2px, -2px);
+}
+
+.otherPartners {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  gap: 32px;
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid #dedfd6;
+}
+
+.otherLabel {
+  max-width: 220px;
+  color: #686d64;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.logoList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logoItem {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.otherLogo {
+  display: block;
+  width: 140px;
+  height: 84px;
+  max-width: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: #cbcfc0;
+    box-shadow: 0 14px 30px rgb(26 36 22 / 7%);
+  }
+}
+
+@media (max-width: 1023px) {
+  .section {
+    padding: 72px 24px 48px;
+  }
+
+  .header {
+    gap: 32px;
+  }
+
+  .cards {
+    gap: 16px;
+  }
+
+  .cardBody {
+    padding: 24px 20px 0;
+  }
+
+  .partnerName {
+    font-size: 19px;
+  }
+
+  .logoPanel {
+    height: 154px;
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 64px 20px 40px;
+  }
+
+  .header {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 32px;
+  }
+
+  .introduction {
+    max-width: 520px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .cardBody {
+    padding: 26px 26px 0;
+  }
+
+  .partnerName {
+    min-height: 0;
+    font-size: 22px;
+  }
+
+  .logoPanel {
+    height: 160px;
+  }
+
+  .otherPartners {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .otherLabel {
+    max-width: none;
+    text-align: center;
+  }
+
+  .logoList {
+    gap: 20px;
+  }
+
+  .otherLogo {
+    height: 68px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .header {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .introduction {
+    max-width: 600px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .logoPanel {
+    height: 100%;
+    min-height: 270px;
+  }
+
+  .lightLogoPanel {
+    border-right: 1px solid #ebede5;
+    border-bottom: 0;
+  }
+
+  .cardBody {
+    padding: 24px 26px 0;
+  }
+
+  .partnerName {
+    min-height: 0;
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .partnerLink,
+  .linkArrow {
+    transition: none;
+  }
+}

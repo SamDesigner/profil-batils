@@ -45,8 +45,8 @@ export default function AboutUs() {
           <div className="w-full lg:w-1/3">
             <div className="relative aspect-square rounded-sm overflow-hidden shadow-sm">
               <Image
-                src="/images/engineer.png" // Replace with your actual path
-                alt="Factory Worker"
+                src={activeTab === 'gallery' ? '/images/production-gallery/roll-forming-line.png' : '/images/engineer.png'}
+                alt={activeTab === 'gallery' ? t('gallery.title') : 'Factory Worker'}
                 fill
                 className="object-cover"
               />
@@ -82,10 +82,8 @@ export default function AboutUs() {
                 {t(ABOUT_DATA[activeTab].descriptionKey)}
               </p>
             </div>
-            <Link href='/about'>
-            <button className="mt-8 bg-[#262626] text-white py-3 px-8 w-fit rounded-sm font-semibold hover:bg-black transition-colors">
-              {t('about.learnMore') || 'Learn more about us'}
-            </button>
+            <Link href={activeTab === 'gallery' ? '/production-gallery' : '/about'} className="mt-8 bg-[#262626] text-white py-3 px-8 w-fit rounded-sm font-semibold hover:bg-black transition-colors">
+              {activeTab === 'gallery' ? t('gallery.explore') : t('about.learnMore')}
             </Link>
           </div>
 
